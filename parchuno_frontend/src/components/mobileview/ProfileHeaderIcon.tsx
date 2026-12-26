@@ -42,7 +42,7 @@ export const ProfileHeaderIcon: React.FC<ProfileHeaderIconProps> = ({
       {needsDetailsFilled && (
         <div className="absolute top-12 right-0 w-52 bg-white border border-rose-100 p-3 rounded-2xl shadow-[0_12px_30px_-10px_rgba(244,63,94,0.3)] z-50 animate-bounce pointer-events-none flex items-start gap-2.5">
           {/* Arrow pointing up */}
-          <div className="absolute -top-1.5 right-3.5 w-3 h-3 bg-white border-l border-t border-rose-100 rotate-45 rounded-tl-[2px]"></div>
+          <div className="absolute -top-1.5 right-3.5 w-3 h-3 bg-white border-l border-t border-rose-100 rotate-45 rounded-tl-xs"></div>
           
           <div className="mt-0.5 bg-rose-50 text-rose-500 p-1.5 rounded-full shrink-0">
             <UserPlus className="w-3.5 h-3.5" />
@@ -58,15 +58,15 @@ export const ProfileHeaderIcon: React.FC<ProfileHeaderIconProps> = ({
         {/* Rotating Ring Indicator */}
         {needsDetailsFilled && (
           <>
-            <div className="absolute -inset-[4px] rounded-full border border-rose-100"></div>
-            <div className="absolute -inset-[4px] rounded-full border-2 border-rose-500 border-r-transparent border-b-transparent animate-spin duration-1000"></div>
+            <div className="absolute -inset-1 rounded-full border border-rose-100"></div>
+            <div className="absolute -inset-1 rounded-full border-2 border-rose-500 border-r-transparent border-b-transparent animate-spin duration-1000"></div>
           </>
         )}
 
         <button
           onClick={onOpenProfile}
           className={`w-8 h-8 rounded-full border font-extrabold text-xs flex items-center justify-center shadow-2xs transition-colors relative z-10 ${
-            user ? 'bg-gradient-to-tr from-[#0b5c38] to-emerald-600 text-white border-emerald-800' : 'bg-emerald-100/90 border-emerald-300 text-emerald-900 hover:bg-emerald-200'
+            user ? 'bg-linear-to-tr from-[#0b5c38] to-emerald-600 text-white border-emerald-800' : 'bg-emerald-100/90 border-emerald-300 text-emerald-900 hover:bg-emerald-200'
           }`}
           title="My Account"
         >

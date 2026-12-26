@@ -175,7 +175,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
       {/* Auth Modal Overlay */}
       {showAuthModal && (
         <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 animate-in fade-in duration-300">
-          <div className="bg-white rounded-t-[32px] sm:rounded-[28px] w-full max-w-sm shadow-2xl relative max-h-[90vh] flex flex-col animate-in slide-in-from-bottom-10 sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-300">
+          <div className="bg-white rounded-t-4xl sm:rounded-[28px] w-full max-w-sm shadow-2xl relative max-h-[90vh] flex flex-col animate-in slide-in-from-bottom-10 sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-300">
             {/* Draggable indicator for mobile */}
             <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-4 mb-2 sm:hidden shrink-0" />
             
@@ -187,7 +187,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
               <img
                 src="/logo.png"
                 alt="Parchuno"
-                className="w-12 h-12 rounded-[16px] bg-white object-contain mb-4 border border-slate-100 shadow-sm"
+                className="w-12 h-12 rounded-2xl bg-white object-contain mb-4 border border-slate-100 shadow-sm"
               />
               <h2 className="text-[24px] font-black text-slate-900 font-['Outfit'] tracking-tight leading-none mb-2">
                 {isLoginMode ? "Welcome back" : "Join Parchuno"}
@@ -199,24 +199,24 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
             
             <div className="px-6 overflow-y-auto overflow-x-hidden flex-1 pb-8 scrollbar-none">
               {/* Toggle Tabs */}
-              <div className="relative flex bg-slate-100 p-1.5 rounded-[16px] mt-4 mb-6">
+              <div className="relative flex bg-slate-100 p-1.5 rounded-2xl mt-4 mb-6">
                 <button 
                   type="button"
                   onClick={() => setIsLoginMode(true)}
-                  className={`relative z-10 flex-1 py-2.5 text-[13px] font-bold rounded-[12px] transition-all duration-300 ${isLoginMode ? 'text-slate-900 shadow-sm' : 'text-slate-500'}`}
+                  className={`relative z-10 flex-1 py-2.5 text-[13px] font-bold rounded-xl transition-all duration-300 ${isLoginMode ? 'text-slate-900 shadow-sm' : 'text-slate-500'}`}
                 >
                   Login
                 </button>
                 <button 
                   type="button"
                   onClick={() => setIsLoginMode(false)}
-                  className={`relative z-10 flex-1 py-2.5 text-[13px] font-bold rounded-[12px] transition-all duration-300 ${!isLoginMode ? 'text-slate-900 shadow-sm' : 'text-slate-500'}`}
+                  className={`relative z-10 flex-1 py-2.5 text-[13px] font-bold rounded-xl transition-all duration-300 ${!isLoginMode ? 'text-slate-900 shadow-sm' : 'text-slate-500'}`}
                 >
                   Sign Up
                 </button>
                 {/* Sliding Background Indicator */}
                 <div 
-                  className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] bg-white rounded-[12px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform duration-300 ease-out ${isLoginMode ? 'translate-x-0 left-1.5' : 'translate-x-full left-1.5'}`}
+                  className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] bg-white rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform duration-300 ease-out ${isLoginMode ? 'translate-x-0 left-1.5' : 'translate-x-full left-1.5'}`}
                 />
               </div>
 
@@ -230,18 +230,18 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
               <form onSubmit={handleAuth} className="space-y-3.5">
                 {!isLoginMode && (
                   <div className="flex gap-3">
-                    <input required id="firstName" placeholder="First Name" className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-[16px] border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.first_name} onChange={e => setFormData({...formData, first_name: e.target.value})} />
-                    <input required id="lastName" placeholder="Last Name" className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-[16px] border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.last_name} onChange={e => setFormData({...formData, last_name: e.target.value})} />
+                    <input required id="firstName" placeholder="First Name" className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.first_name} onChange={e => setFormData({...formData, first_name: e.target.value})} />
+                    <input required id="lastName" placeholder="Last Name" className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.last_name} onChange={e => setFormData({...formData, last_name: e.target.value})} />
                   </div>
                 )}
                 
-                <input required id="email" type="email" placeholder="Email Address" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-[16px] border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+                <input required id="email" type="email" placeholder="Email Address" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
                 
-                <input required id="password" type="password" placeholder="Password" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-[16px] border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium tracking-wide" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
+                <input required id="password" type="password" placeholder="Password" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium tracking-wide" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
                 
                 {!isLoginMode && (
                   <div className="pt-2 space-y-3.5">
-                    <textarea required id="address" placeholder="Delivery Address (e.g. Tower C, Flat 402)" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-[16px] border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all resize-none h-[88px] font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.address_line} onChange={e => setFormData({...formData, address_line: e.target.value})} />
+                    <textarea required id="address" placeholder="Delivery Address (e.g. Tower C, Flat 402)" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all resize-none h-22 font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.address_line} onChange={e => setFormData({...formData, address_line: e.target.value})} />
                     
                     <div>
                       <p className="text-[11px] font-bold text-slate-500 mb-2 uppercase tracking-wider">Save As</p>
@@ -258,7 +258,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
                 )}
 
                 <div className="pt-4">
-                  <button disabled={loading} type="submit" className="w-full py-4 bg-[#0b5c38] hover:bg-[#094d2f] text-white font-bold text-[15px] rounded-[16px] active:scale-[0.98] transition-all duration-200 disabled:opacity-70 disabled:active:scale-100 flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(11,92,56,0.2)]">
+                  <button disabled={loading} type="submit" className="w-full py-4 bg-[#0b5c38] hover:bg-[#094d2f] text-white font-bold text-[15px] rounded-2xl active:scale-[0.98] transition-all duration-200 disabled:opacity-70 disabled:active:scale-100 flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(11,92,56,0.2)]">
                     {loading ? (
                       <span className="flex items-center gap-2">
                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -301,7 +301,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
           onClick={() => !user && setShowAuthModal(true)}
           className={`bg-white rounded-2xl border border-slate-100 p-4 flex items-center gap-3.5 shadow-2xs transition-all ${!user ? 'cursor-pointer hover:border-emerald-300 hover:shadow-sm' : ''}`}
         >
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0b5c38] to-emerald-600 text-white flex items-center justify-center font-black text-lg shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-linear-to-tr from-[#0b5c38] to-emerald-600 text-white flex items-center justify-center font-black text-lg shadow-sm">
             {initials}
           </div>
           <div className="flex-1 min-w-0">
