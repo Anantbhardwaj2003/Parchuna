@@ -7,6 +7,7 @@ from app.models.order import Order
 from app.schemas.order import OrderCreate, OrderResponse
 
 router = APIRouter()
+MINIMUM_ORDER_VALUE = 200
 
 @router.post("/", response_model=OrderResponse)
 def create_order(
@@ -14,6 +15,12 @@ def create_order(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    if order.subtotal < MINIMUM_ORDER_VALUE:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Minimum order value is ₹{MINIMUM_ORDER_VALUE}",
+        )
+
     db_order = Order(
         order_id=order.order_id,
         date=order.date,

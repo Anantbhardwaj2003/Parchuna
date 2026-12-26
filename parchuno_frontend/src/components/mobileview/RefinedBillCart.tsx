@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowLeft, ShoppingBag, Zap, Minus, Plus, ArrowRight, Banknote, CheckCircle2 } from 'lucide-react';
 import type { CartItem } from '../../types/grocery';
 
+const MINIMUM_ORDER_VALUE = 200;
+
 interface RefinedBillCartProps {
   setCurrentScreen: (screen: any) => void;
   cartCount: number;
@@ -30,6 +32,9 @@ export const RefinedBillCart: React.FC<RefinedBillCartProps> = ({
   onCheckout,
   isAuthenticated
 }) => {
+  const amountToUnlock = Math.max(0, MINIMUM_ORDER_VALUE - cartTotal);
+  const canPlaceOrder = amountToUnlock === 0;
+
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-slate-100/70">
       {/* Header */}
@@ -231,6 +236,7 @@ export const RefinedBillCart: React.FC<RefinedBillCartProps> = ({
         <div className="p-3 bg-white border-t border-slate-100 shadow-lg shrink-0">
           <button
             onClick={async () => {
+              if (!canPlaceOrder) return;
               const response = await fetch('http://localhost:8000/api/users/me', {
                 credentials: 'include'
               });
@@ -241,7 +247,8 @@ export const RefinedBillCart: React.FC<RefinedBillCartProps> = ({
               await onCheckout('cod');
               setCurrentScreen('track_order');
             }}
-            className="w-full py-3.5 rounded-2xl bg-[#0b5c38] text-white font-black text-sm shadow-md active:scale-98 transition-all flex items-center justify-between px-5"
+            disabled={!canPlaceOrder}
+            className="w-full py-3.5 rounded-2xl bg-[#0b5c38] text-white font-black text-sm shadow-md active:scale-98 transition-all flex items-center justify-between px-5 disabled:bg-slate-400 disabled:cursor-not-allowed disabled:active:scale-100"
           >
             <div className="text-left leading-tight">
               <span className="text-[11px] text-emerald-200 block font-normal">
@@ -252,8 +259,10 @@ export const RefinedBillCart: React.FC<RefinedBillCartProps> = ({
               </span>
             </div>
             <div className="flex items-center gap-1.5 font-bold">
-              <span>Place Order</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              <span>
+                {canPlaceOrder ? 'Place Order' : `Add ₹${amountToUnlock} to unlock`}
+              </span>
+              {canPlaceOrder && <ArrowRight className="w-4 h-4 stroke-[2.5]" />}
             </div>
           </button>
         </div>
