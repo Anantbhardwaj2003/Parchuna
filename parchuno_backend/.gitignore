@@ -1,0 +1,9 @@
+# environment variables
+app.env
+
+# python
+venv
+
+__pycache__
+
+app.env

@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Hide scrollbars globally across Chrome, Safari, Edge, Firefox, and Opera while retaining scrolling */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0px;
+  height: 0px;
+}
