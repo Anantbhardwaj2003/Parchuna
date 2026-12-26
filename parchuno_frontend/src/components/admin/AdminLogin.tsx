@@ -85,7 +85,7 @@ export const AdminLogin: React.FC = () => {
       <aside className="hidden lg:flex lg:w-[46%] xl:w-[42%] bg-[#0b5c38] text-white relative overflow-hidden flex-col justify-between p-10 xl:p-14">
         {/* Subtle Decorative Background Circles */}
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-20 w-[28rem] h-[28rem] rounded-full bg-emerald-300/10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -left-20 w-md h-112 rounded-full bg-emerald-300/10 blur-3xl pointer-events-none" />
 
         {/* Top Logo */}
         <div className="relative z-10 flex items-center justify-between">

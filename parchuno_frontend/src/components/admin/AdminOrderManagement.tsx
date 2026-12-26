@@ -215,7 +215,7 @@ export const AdminOrderManagement: React.FC = () => {
       {/* Header Bar - Quick-Commerce Live Ops Style */}
       <header className="flex flex-wrap items-center justify-between gap-4 bg-white px-5 sm:px-6 py-4 rounded-2xl border border-slate-200/70 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0c831f] to-[#0b5c38] flex items-center justify-center text-white shadow-sm shadow-emerald-900/20">
+          <div className="w-11 h-11 rounded-2xl bg-linear-to-br from-[#0c831f] to-[#0b5c38] flex items-center justify-center text-white shadow-sm shadow-emerald-900/20">
             <ShoppingBag className="w-5 h-5" />
           </div>
           <div>
