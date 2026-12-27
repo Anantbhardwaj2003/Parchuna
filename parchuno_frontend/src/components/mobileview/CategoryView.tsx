@@ -41,14 +41,14 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
           <div className="flex items-center gap-2.5">
             <img
               src="/logo.png"
-              alt="Parchuno"
+              alt="Parchuna"
               className="w-8 h-8 rounded-xl bg-white border border-slate-100 object-contain shadow-sm"
             />
             <div className="flex flex-col">
               <h3 className="text-[14px] font-black text-slate-900 font-['Outfit'] leading-none tracking-tight">
                 All Categories
               </h3>
-              <p className="text-[10px] text-emerald-700 font-bold mt-0.5 tracking-wide">PARCHUNO EXPRESS</p>
+              <p className="text-[10px] text-emerald-700 font-bold mt-0.5 tracking-wide">Parchuna EXPRESS</p>
             </div>
           </div>
         </div>

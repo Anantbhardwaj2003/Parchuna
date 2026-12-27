@@ -109,7 +109,7 @@ export const ProductDetailDescription: React.FC<ProductDetailDescriptionProps> =
 
         {/* Info Blocks (Grey Background separation) */}
         <div className="mt-1.5 bg-white px-4 py-3.5 space-y-3.5 shrink-0">
-          <h3 className="text-[15px] font-black text-slate-900 font-['Outfit']">Why shop from Parchuno?</h3>
+          <h3 className="text-[15px] font-black text-slate-900 font-['Outfit']">Why shop from Parchuna?</h3>
           
           <div className="space-y-4">
             <div className="flex items-start gap-3.5">

@@ -508,7 +508,7 @@ export const DeliveryScooterVisual: React.FC<VisualProps> = ({ className = 'w-fu
     {/* Headlight */}
     <path d="M168 62 L180 62 L176 72 L166 70 Z" fill="#facc15" />
 
-    {/* Big Parchuno delivery box on rear */}
+    {/* Big Parchuna delivery box on rear */}
     <rect x="52" y="54" width="46" height="42" rx="6" fill="#16a34a" />
     <rect x="56" y="58" width="38" height="34" rx="4" fill="#22c55e" />
     <path d="M75 66 C70 66, 68 70, 72 76 C76 82, 82 82, 82 76 C82 70, 78 66, 75 66 Z" fill="#ffffff" />
@@ -530,7 +530,7 @@ export const HeroGroceriesBannerVisual: React.FC<VisualProps> = ({ className = '
     {/* Soft ambient floor shadow */}
     <ellipse cx="300" cy="360" rx="260" ry="25" fill="#000000" fillOpacity="0.08" />
 
-    {/* Kraft Paper Bag on Right with "Parchuno" Branding */}
+    {/* Kraft Paper Bag on Right with "Parchuna" Branding */}
     <g transform="translate(360, 110)">
       {/* Shadow */}
       <ellipse cx="90" cy="240" rx="80" ry="14" fill="#000000" fillOpacity="0.12" />
@@ -547,13 +547,13 @@ export const HeroGroceriesBannerVisual: React.FC<VisualProps> = ({ className = '
         stroke="#8c5828"
         strokeWidth="2"
       />
-      {/* Parchuno Sprout Logo on bag */}
+      {/* Parchuna Sprout Logo on bag */}
       <g transform="translate(68, 120)">
         <circle cx="22" cy="18" r="16" fill="#15803d" fillOpacity="0.15" />
         <path d="M22 8 C14 8, 10 16, 16 24 C22 30, 30 28, 30 20 C30 12, 26 8, 22 8 Z" fill="#166534" />
         <path d="M16 24 C12 28, 10 34, 18 34 C24 34, 26 28, 24 24 Z" fill="#22c55e" />
         <text x="22" y="52" textAnchor="middle" fill="#14532d" fontSize="16" fontWeight="bold" fontFamily="sans-serif">
-          Parchuno
+          Parchuna
         </text>
       </g>
       {/* Baguette / Celery sticking out of bag */}

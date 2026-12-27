@@ -12,11 +12,11 @@ export const OnboardingMobileView: React.FC<OnboardingMobileViewProps> = ({ onSt
         <div className="inline-flex items-center justify-center gap-2">
           <img
             src="/logo.png"
-            alt="Parchuno"
+            alt="Parchuna"
             className="w-9 h-9 rounded-xl bg-white object-contain shadow-xs border border-slate-100"
           />
           <span className="text-3xl font-extrabold text-[#0b5c38] font-['Outfit'] tracking-tight">
-            Parchuno
+            Parchuna
           </span>
         </div>
         <div className="inline-flex items-center gap-1.5 bg-emerald-100/70 text-[#0b5c38] px-2.5 py-0.5 rounded-full text-[10px] font-bold">

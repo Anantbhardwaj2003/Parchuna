@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
           </div>
           <div>
             <span className="text-lg font-bold text-emerald-950 font-['Outfit'] block leading-none">
-              Parchuno
+              Parchuna
             </span>
             <span className="text-[10px] text-emerald-700 font-medium tracking-wide">
               Freshness • Near You
@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="text-center text-[11px] text-slate-400 mt-6 pt-4 border-t border-slate-100">
-        © 2026 Parchuno. All rights reserved.
+        © 2026 Parchuna. All rights reserved.
       </div>
     </footer>
   );

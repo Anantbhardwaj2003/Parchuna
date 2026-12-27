@@ -21,6 +21,10 @@ class OrderCreate(BaseModel):
 
 class OrderResponse(OrderCreate):
     id: int
+    customer_name: str | None = None
+    customer_email: str | None = None
+    customer_phone: str | None = None
+    delivery_address: str | None = None
 
     class Config:
         from_attributes = True

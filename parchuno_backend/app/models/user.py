@@ -15,6 +15,7 @@ class User(Base):
     last_name = Column(String, index=True)
     email = Column(String, unique=True, index=True)
     hashed_password = Column(String)
+    phone = Column(String(10), nullable=True)
     
     # Address details
     address_line = Column(String)

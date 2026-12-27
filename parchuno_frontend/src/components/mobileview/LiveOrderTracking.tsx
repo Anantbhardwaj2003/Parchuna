@@ -215,7 +215,7 @@ export const LiveOrderTracking: React.FC<LiveOrderTrackingProps> = ({
           <div className="flex items-center gap-2">
             <img
               src="/logo.png"
-              alt="Parchuno"
+              alt="Parchuna"
               className="w-7 h-7 rounded-lg bg-white border border-slate-100 object-contain shadow-2xs"
             />
             <div>

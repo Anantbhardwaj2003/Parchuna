@@ -14,6 +14,7 @@ from app.api.auth import COOKIE_SECURE, SESSION_SECRET
 from app.db.database import get_db
 from app.models.admin import Admin
 from app.models.order import Order
+from app.models.user import User
 from app.schemas.admin import AdminLogin, AdminResponse, OrderStatusUpdate
 from app.schemas.order import OrderResponse
 
@@ -138,7 +139,24 @@ def get_admin_orders(
     db: Session = Depends(get_db),
     admin: Admin = Depends(get_current_admin),
 ):
-    return db.query(Order).order_by(Order.date.desc(), Order.id.desc()).all()
+    orders = (
+        db.query(Order, User)
+        .outerjoin(User, Order.user_id == User.user_id)
+        .order_by(Order.date.desc(), Order.id.desc())
+        .all()
+    )
+    return [_admin_order_response(order, user) for order, user in orders]
+
+
+def _admin_order_response(order: Order, user: User | None) -> dict:
+    response = OrderResponse.model_validate(order).model_dump()
+    response.update(
+        customer_name=f"{user.first_name or ''} {user.last_name or ''}".strip() if user else None,
+        customer_email=user.email if user else None,
+        customer_phone=user.phone if user else None,
+        delivery_address=user.address_line if user else None,
+    )
+    return response
 
 
 @router.get("/order-status-counts")
@@ -195,4 +213,5 @@ def update_order_status(
             detail="The database rejected the order status update. Refresh and try again.",
         ) from error
 
-    return order
+    user = db.query(User).filter(User.user_id == order.user_id).first() if order.user_id else None
+    return _admin_order_response(order, user)

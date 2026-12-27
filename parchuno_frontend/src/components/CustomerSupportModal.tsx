@@ -63,7 +63,7 @@ export const CustomerSupportModal: React.FC<CustomerSupportModalProps> = ({ isOp
               </div>
               <div>
                 <span className="text-[11px] font-bold text-slate-900 block">Email Us</span>
-                <span className="text-[10px] text-slate-500">care@parchuno.in</span>
+                <span className="text-[10px] text-slate-500">care@Parchuna.in</span>
               </div>
             </div>
           </div>

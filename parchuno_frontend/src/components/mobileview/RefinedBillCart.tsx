@@ -49,12 +49,12 @@ export const RefinedBillCart: React.FC<RefinedBillCartProps> = ({
           <div className="flex items-center gap-2">
             <img
               src="/logo.png"
-              alt="Parchuno"
+              alt="Parchuna"
               className="w-7 h-7 rounded-lg bg-white border border-slate-100 object-contain shadow-2xs"
             />
             <div>
               <h3 className="text-sm font-black text-slate-900 font-['Outfit'] leading-none">
-                Parchuno Cart
+                Parchuna Cart
               </h3>
               <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">Express 10-15m</p>
             </div>

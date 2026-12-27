@@ -34,10 +34,10 @@ export const CheckoutSuccessModal: React.FC<CheckoutSuccessModalProps> = ({
             Order Confirmed
           </span>
           <h2 className="text-xl font-bold text-slate-900 font-['Outfit'] mt-2">
-            Thank you for ordering with Parchuno!
+            Thank you for ordering with Parchuna!
           </h2>
           <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
-            Order <b className="font-mono text-slate-800">{order.id}</b> is being prepared at your local Parchuno hub.
+            Order <b className="font-mono text-slate-800">{order.id}</b> is being prepared at your local Parchuna hub.
           </p>
         </div>
 

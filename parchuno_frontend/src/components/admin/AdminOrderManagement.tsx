@@ -6,10 +6,14 @@ import {
   ChevronRight,
   Clock,
   CreditCard,
+  Mail,
+  MapPin,
   Package,
+  Phone,
   RefreshCw,
   ShoppingBag,
   Truck,
+  UserRound,
   X
 } from 'lucide-react';
 
@@ -40,6 +44,10 @@ interface AdminOrder {
   eta: string;
   payment_method: string;
   user_id: number | null;
+  customer_name: string | null;
+  customer_email: string | null;
+  customer_phone: string | null;
+  delivery_address: string | null;
 }
 
 type StatusCounts = Record<OrderStatus, number>;
@@ -585,6 +593,49 @@ export const AdminOrderManagement: React.FC = () => {
                           <span>Payment: {selectedOrder.payment_method}</span>
                         </div>
                       )}
+                    </div>
+
+                    {/* Customer Contact Card */}
+                    <div className="bg-white rounded-xl border border-slate-200/80 p-4 space-y-3">
+                      <p className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider">Customer Details</p>
+                      <div className="flex items-start gap-2.5 text-xs">
+                        <UserRound className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                        <span className="font-medium text-slate-700">
+                          {selectedOrder.customer_name || 'Customer name unavailable'}
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2.5 text-xs">
+                        <Mail className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                        {selectedOrder.customer_email ? (
+                          <a
+                            href={`mailto:${selectedOrder.customer_email}`}
+                            className="font-medium text-emerald-700 hover:underline break-all"
+                          >
+                            {selectedOrder.customer_email}
+                          </a>
+                        ) : (
+                          <span className="font-medium text-slate-400">Email unavailable</span>
+                        )}
+                      </div>
+                      <div className="flex items-start gap-2.5 text-xs">
+                        <Phone className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                        {selectedOrder.customer_phone ? (
+                          <a
+                            href={`tel:${selectedOrder.customer_phone}`}
+                            className="font-medium text-emerald-700 hover:underline"
+                          >
+                            {selectedOrder.customer_phone}
+                          </a>
+                        ) : (
+                          <span className="font-medium text-slate-400">Phone number unavailable</span>
+                        )}
+                      </div>
+                      <div className="flex items-start gap-2.5 text-xs">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                        <span className="font-medium text-slate-700 break-words">
+                          {selectedOrder.delivery_address || 'Delivery address unavailable'}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Items Bill Card */}

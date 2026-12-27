@@ -62,7 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
         <div>
           <div className="flex items-center gap-1">
-            <span className="text-xl font-bold tracking-tight text-emerald-950 font-['Outfit']">Parchuno</span>
+            <span className="text-xl font-bold tracking-tight text-emerald-950 font-['Outfit']">Parchuna</span>
           </div>
           <span className="text-[11px] font-medium text-emerald-700 tracking-wide block -mt-1">
             Freshness • Near You

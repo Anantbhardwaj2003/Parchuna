@@ -206,7 +206,7 @@ export const OrderTrackModal: React.FC<OrderTrackModalProps> = ({ isOpen, order,
 
           {copiedStatus && (
             <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-3 py-2 rounded-xl text-center">
-              Rider message sent: "I am near your location with your Parchuno order."
+              Rider message sent: "I am near your location with your Parchuna order."
             </div>
           )}
 

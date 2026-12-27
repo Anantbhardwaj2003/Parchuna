@@ -66,6 +66,7 @@ def register_user(user: UserCreate, response: Response, db: Session = Depends(ge
         first_name=user.first_name,
         last_name=user.last_name,
         email=user.email,
+        phone=user.phone,
         hashed_password=hashed_password,
         address_line=user.address_line,
         address_mode=user.address_mode

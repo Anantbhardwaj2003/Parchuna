@@ -111,7 +111,7 @@ export const OpenCategoriesDeals: React.FC<OpenCategoriesDealsProps> = ({
         {/* Text Content */}
         <div className="relative z-10 flex-1 pr-2">
           <h4 className="text-[13px] font-black text-white tracking-wide font-['Outfit'] leading-tight">
-            Parchuno 100% Quality Guarantee
+            Parchuna 100% Quality Guarantee
           </h4>
           <p className="text-[10px] text-emerald-50 font-medium leading-[1.3] mt-1 opacity-90">
             Instant refund or replacement if you are unsatisfied with our fresh produce.

@@ -324,13 +324,13 @@ export const MobileAppView: React.FC<MobileAppViewProps> = ({
               <div className="flex items-center gap-2 shrink-0">
                 <img
                   src="/logo.png"
-                  alt="Parchuno"
+                  alt="Parchuna"
                   className="w-8 h-8 rounded-lg bg-white border border-slate-100 object-contain shadow-xs"
                 />
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-base font-black tracking-tight text-emerald-950 font-['Outfit'] leading-none">
-                      Parchuno
+                      Parchuna
                     </span>
                     {/* 10 MINS High Contrast Pill */}
                     <div className="bg-linear-to-r from-amber-400 to-yellow-400 text-slate-950 px-1.5 py-0.5 rounded flex items-center gap-0.5 shadow-2xs">

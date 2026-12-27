@@ -32,6 +32,7 @@ export interface UserProfile {
   first_name: string;
   last_name: string;
   email: string;
+  phone?: string | null;
   address_line: string;
   address_mode: string;
 }
@@ -66,6 +67,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
     first_name: '',
     last_name: '',
     email: '',
+    phone: '',
     password: '',
     address_line: '',
     address_mode: 'Home'
@@ -140,7 +142,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
       
       if (!isLoginMode) {
         setFormData({
-          first_name: '', last_name: '', email: '', password: '', 
+          first_name: '', last_name: '', email: '', phone: '', password: '',
           address_line: '', address_mode: 'Home'
         });
       }
@@ -186,14 +188,14 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
             <div className="px-6 pt-4 pb-2 shrink-0">
               <img
                 src="/logo.png"
-                alt="Parchuno"
+                alt="Parchuna"
                 className="w-12 h-12 rounded-2xl bg-white object-contain mb-4 border border-slate-100 shadow-sm"
               />
               <h2 className="text-[24px] font-black text-slate-900 font-['Outfit'] tracking-tight leading-none mb-2">
-                {isLoginMode ? "Welcome back" : "Join Parchuno"}
+                {isLoginMode ? "Welcome back" : "Join Parchuna"}
               </h2>
               <p className="text-[13px] text-slate-500 font-medium">
-                {isLoginMode ? "Login to access your saved addresses & orders." : "Sign up for 10-minute grocery deliveries."}
+                {isLoginMode ? "Login to access your saved addresses & orders." : "Sign up for 20-minute grocery deliveries."}
               </p>
             </div>
             
@@ -236,6 +238,30 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
                 )}
                 
                 <input required id="email" type="email" placeholder="Email Address" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+
+                {!isLoginMode && (
+                  <input
+                    required
+                    id="phoneNumber"
+                    name="phone"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel"
+                    pattern="[0-9]{10}"
+                    minLength={10}
+                    maxLength={10}
+                    title="Enter exactly 10 digits."
+                    placeholder="Phone Number"
+                    className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium"
+                    value={formData.phone}
+                    onChange={event => {
+                      const phoneNumber = event.target.value;
+                      if (/^[0-9]{0,10}$/.test(phoneNumber)) {
+                        setFormData({ ...formData, phone: phoneNumber });
+                      }
+                    }}
+                  />
+                )}
                 
                 <input required id="password" type="password" placeholder="Password" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium tracking-wide" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
                 
@@ -278,11 +304,11 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
         <div className="flex items-center gap-2">
           <img
             src="/logo.png"
-            alt="Parchuno"
+            alt="Parchuna"
             className="w-8 h-8 rounded-lg bg-white border border-slate-100 object-contain shadow-xs"
           />
           <div>
-            <h3 className="text-base font-black text-slate-900 font-['Outfit'] leading-none">Parchuno</h3>
+            <h3 className="text-base font-black text-slate-900 font-['Outfit'] leading-none">Parchuna</h3>
             <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">My Account &amp; Profile</p>
           </div>
         </div>
