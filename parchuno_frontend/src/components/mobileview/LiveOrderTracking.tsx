@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Check, Phone, ChevronDown, Package, AlertCircle, Bike } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 
 interface ApiOrderItem {
   id: string;
@@ -63,7 +64,7 @@ export const LiveOrderTracking: React.FC<LiveOrderTrackingProps> = ({
 
   useEffect(() => {
     let active = true;
-    fetch('http://localhost:8000/api/users/me', { credentials: 'include' })
+    fetch(`${API_BASE_URL}/api/users/me`, { credentials: 'include' })
       .then(async (response) => {
         if (!active) return;
         if (response.ok) {
@@ -100,7 +101,7 @@ export const LiveOrderTracking: React.FC<LiveOrderTrackingProps> = ({
       if (showLoader) setLoading(true);
       setError('');
       try {
-        const response = await fetch(`http://localhost:8000/api/orders/user/${userId}`, {
+        const response = await fetch(`${API_BASE_URL}/api/orders/user/${userId}`, {
           credentials: 'include'
         });
         if (!response.ok) {

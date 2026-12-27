@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { UserPlus } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 
 interface ProfileHeaderIconProps {
   onOpenProfile: () => void;
@@ -14,7 +15,7 @@ export const ProfileHeaderIcon: React.FC<ProfileHeaderIconProps> = ({
     let active = true;
     const checkUser = async () => {
       try {
-        const response = await fetch('http://localhost:8000/api/users/me', {
+        const response = await fetch(`${API_BASE_URL}/api/users/me`, {
           credentials: 'include'
         });
         const currentUser = response.ok ? await response.json() : null;

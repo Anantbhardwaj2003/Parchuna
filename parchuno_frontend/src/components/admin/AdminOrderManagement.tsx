@@ -16,6 +16,7 @@ import {
   UserRound,
   X
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 
 type OrderStatus = 'Confirmed' | 'Packed' | 'On the way' | 'Delivered';
 type NextStatus = 'Packed' | 'On the way' | 'Delivered';
@@ -128,8 +129,8 @@ export const AdminOrderManagement: React.FC = () => {
     setError('');
     try {
       const [ordersResponse, countsResponse] = await Promise.all([
-        fetch('http://localhost:8000/api/admin/orders', { credentials: 'include' }),
-        fetch('http://localhost:8000/api/admin/order-status-counts', { credentials: 'include' })
+        fetch(`${API_BASE_URL}/api/admin/orders`, { credentials: 'include' }),
+        fetch(`${API_BASE_URL}/api/admin/order-status-counts`, { credentials: 'include' })
       ]);
       if (ordersResponse.status === 401 || countsResponse.status === 401) {
         window.location.href = '/admin';
@@ -175,7 +176,7 @@ export const AdminOrderManagement: React.FC = () => {
     setSaveError('');
     try {
       const response = await fetch(
-        `http://localhost:8000/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/status`,
+        `${API_BASE_URL}/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/status`,
         {
           method: 'PATCH',
           credentials: 'include',

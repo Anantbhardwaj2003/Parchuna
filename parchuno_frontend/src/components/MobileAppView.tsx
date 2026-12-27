@@ -14,6 +14,7 @@ import {
   Clock,
   Zap
 } from 'lucide-react';
+import { API_BASE_URL } from '../config/api';
 import type { Product, CartItem, Address } from '../types/grocery';
 import { MobileViewBanner } from './mobileview/MobileViewBanner';
 import { ExploreCategories } from './mobileview/ExploreCategories';
@@ -70,7 +71,7 @@ export const MobileAppView: React.FC<MobileAppViewProps> = ({
 
   useEffect(() => {
     let active = true;
-    fetch('http://localhost:8000/api/users/me', { credentials: 'include' })
+    fetch(`${API_BASE_URL}/api/users/me`, { credentials: 'include' })
       .then((response) => {
         if (active && response.ok) setCurrentScreen('home');
       })

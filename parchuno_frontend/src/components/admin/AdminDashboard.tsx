@@ -1,11 +1,12 @@
 import React from 'react';
 import { LayoutDashboard, LogOut, ShieldCheck } from 'lucide-react';
 import { AdminOrderManagement } from './AdminOrderManagement';
+import { API_BASE_URL } from '../../config/api';
 
 export const AdminDashboard: React.FC = () => {
   const handleExitAdmin = async () => {
     try {
-      await fetch('http://localhost:8000/api/admin/logout', {
+      await fetch(`${API_BASE_URL}/api/admin/logout`, {
         method: 'POST',
         credentials: 'include'
       });

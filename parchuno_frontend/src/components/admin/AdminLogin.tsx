@@ -12,6 +12,7 @@ import {
   TrendingUp,
   AlertCircle
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 import { AdminDashboard } from './AdminDashboard';
 
 export const AdminLogin: React.FC = () => {
@@ -25,7 +26,7 @@ export const AdminLogin: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('http://localhost:8000/api/admin/me', { credentials: 'include' })
+    fetch(`${API_BASE_URL}/api/admin/me`, { credentials: 'include' })
       .then((response) => {
         if (active && response.ok) setIsAuthenticated(true);
       })
@@ -43,7 +44,7 @@ export const AdminLogin: React.FC = () => {
     setSubmitting(true);
     setError('');
     try {
-      const response = await fetch('http://localhost:8000/api/admin/login', {
+      const response = await fetch(`${API_BASE_URL}/api/admin/login`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ShoppingBag, Zap, Minus, Plus, ArrowRight, Banknote, CheckCircle2 } from 'lucide-react';
 import type { CartItem } from '../../types/grocery';
+import { API_BASE_URL } from '../../config/api';
 
 const MINIMUM_ORDER_VALUE = 200;
 
@@ -237,7 +238,7 @@ export const RefinedBillCart: React.FC<RefinedBillCartProps> = ({
           <button
             onClick={async () => {
               if (!canPlaceOrder) return;
-              const response = await fetch('http://localhost:8000/api/users/me', {
+              const response = await fetch(`${API_BASE_URL}/api/users/me`, {
                 credentials: 'include'
               });
               if (!response.ok) {

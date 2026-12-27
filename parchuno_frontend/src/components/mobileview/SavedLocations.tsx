@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, MapPin, Check, Home, Building2, User, Plus } from 'lucide-react';
 import type { Address } from '../../types/grocery';
+import { API_BASE_URL } from '../../config/api';
 
 interface SavedLocationsProps {
   isOpen: boolean;
@@ -20,7 +21,7 @@ export const SavedLocations: React.FC<SavedLocationsProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      fetch('http://localhost:8000/api/users/me', { credentials: 'include' })
+      fetch(`${API_BASE_URL}/api/users/me`, { credentials: 'include' })
         .then(async (response) => setUser(response.ok ? await response.json() : null))
         .catch(() => setUser(null));
     }

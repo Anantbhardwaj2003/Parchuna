@@ -4,6 +4,7 @@ import { MobileAppView } from './components/MobileAppView';
 import { AdminLogin } from './components/admin/AdminLogin';
 import { PRODUCTS } from './data/mockData';
 import type { Product, CartItem, Address } from './types/grocery';
+import { API_BASE_URL } from './config/api';
 
 export default function App() {
   // Cart State
@@ -25,7 +26,7 @@ export default function App() {
   const refreshSelectedAddress = async () => {
     setIsCartReady(false);
     try {
-      const response = await fetch('http://localhost:8000/api/users/me', {
+      const response = await fetch(`${API_BASE_URL}/api/users/me`, {
         credentials: 'include'
       });
       if (!response.ok) throw new Error('No active session');
@@ -40,7 +41,7 @@ export default function App() {
         isDefault: true
       });
       try {
-        const cartResponse = await fetch('http://localhost:8000/api/cart/', {
+        const cartResponse = await fetch(`${API_BASE_URL}/api/cart/`, {
           credentials: 'include'
         });
         if (!cartResponse.ok) throw new Error('Could not load cart');
@@ -81,7 +82,7 @@ export default function App() {
     if (!currentUserId || !isCartReady) return;
 
     const timer = window.setTimeout(() => {
-      void fetch('http://localhost:8000/api/cart/', {
+      void fetch(`${API_BASE_URL}/api/cart/`, {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -153,7 +154,7 @@ export default function App() {
 
     let userId: number;
     try {
-      const userResponse = await fetch('http://localhost:8000/api/users/me', {
+      const userResponse = await fetch(`${API_BASE_URL}/api/users/me`, {
         credentials: 'include'
       });
       if (!userResponse.ok) return;
@@ -183,7 +184,7 @@ export default function App() {
     };
 
     try {
-      const response = await fetch('http://localhost:8000/api/orders/', {
+      const response = await fetch(`${API_BASE_URL}/api/orders/`, {
         method: 'POST',
         credentials: 'include',
         headers: {

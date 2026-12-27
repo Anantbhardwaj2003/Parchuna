@@ -8,6 +8,7 @@ import {
   Building2,
   Package
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 
 interface UserOrderItem {
   id: string;
@@ -75,7 +76,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
 
   useEffect(() => {
     let active = true;
-    fetch('http://localhost:8000/api/users/me', { credentials: 'include' })
+    fetch(`${API_BASE_URL}/api/users/me`, { credentials: 'include' })
       .then(async (response) => {
         if (active && response.ok) setUser(await response.json());
       })
@@ -94,7 +95,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
       setOrdersLoading(true);
       setOrdersError('');
       try {
-        const response = await fetch(`http://localhost:8000/api/orders/user/${user.user_id}`, {
+        const response = await fetch(`${API_BASE_URL}/api/orders/user/${user.user_id}`, {
           credentials: 'include'
         });
         if (!response.ok) {
@@ -124,7 +125,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
       : formData;
 
     try {
-      const response = await fetch(`http://localhost:8000/api/users${endpoint}`, {
+      const response = await fetch(`${API_BASE_URL}/api/users${endpoint}`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -155,7 +156,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
 
   const handleLogout = async () => {
     try {
-      await fetch('http://localhost:8000/api/users/logout', {
+      await fetch(`${API_BASE_URL}/api/users/logout`, {
         method: 'POST',
         credentials: 'include'
       });

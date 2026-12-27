@@ -112,7 +112,7 @@ def login_admin(
         max_age=ADMIN_SESSION_MAX_AGE,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="strict",
+        samesite="none",
         path="/",
     )
     return admin
@@ -129,7 +129,7 @@ def logout_admin(response: Response):
         key=ADMIN_COOKIE_NAME,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="strict",
+        samesite="none",
         path="/",
     )
 
