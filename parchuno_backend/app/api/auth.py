@@ -16,6 +16,7 @@ SESSION_COOKIE_NAME = "parchuno_session"
 SESSION_MAX_AGE = 60 * 60 * 24 * 7
 IS_PRODUCTION = os.getenv("ENVIRONMENT", "development").lower() == "production"
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", str(IS_PRODUCTION)).lower() == "true"
+COOKIE_SAMESITE = "none" if COOKIE_SECURE else "lax"
 SESSION_SECRET = os.getenv("SESSION_SECRET_KEY")
 
 if not SESSION_SECRET:
@@ -63,7 +64,7 @@ def set_session_cookie(response: Response, user_id: int) -> None:
         max_age=SESSION_MAX_AGE,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="none",
+        samesite=COOKIE_SAMESITE,
         path="/",
     )
 
@@ -73,7 +74,7 @@ def clear_session_cookie(response: Response) -> None:
         key=SESSION_COOKIE_NAME,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="none",
+        samesite=COOKIE_SAMESITE,
         path="/",
     )
 

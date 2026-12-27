@@ -10,7 +10,7 @@ from sqlalchemy import func, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.api.auth import COOKIE_SECURE, SESSION_SECRET
+from app.api.auth import COOKIE_SAMESITE, COOKIE_SECURE, SESSION_SECRET
 from app.db.database import get_db
 from app.models.admin import Admin
 from app.models.order import Order
@@ -112,7 +112,7 @@ def login_admin(
         max_age=ADMIN_SESSION_MAX_AGE,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="none",
+        samesite=COOKIE_SAMESITE,
         path="/",
     )
     return admin
@@ -129,7 +129,7 @@ def logout_admin(response: Response):
         key=ADMIN_COOKIE_NAME,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="none",
+        samesite=COOKIE_SAMESITE,
         path="/",
     )
 
