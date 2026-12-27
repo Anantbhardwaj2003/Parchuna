@@ -51,21 +51,21 @@ const NEXT_STATUS: Partial<Record<OrderStatus, NextStatus>> = {
   'On the way': 'Delivered'
 };
 
-// Zepto/Blinkit-inspired high-contrast status palette
+// Refined enterprise SaaS status palette (Emerald, Amber, Indigo, Slate)
 const STATUS_THEME: Record<
   OrderStatus,
   { color: string; bg: string; border: string; iconBg: string; dot: string; Icon: React.FC<{ className?: string }> }
 > = {
   Confirmed: {
-    color: '#0c831f', // Blinkit fresh green
-    bg: '#ecfdf3',
-    border: '#bbf7d0',
-    iconBg: '#dcfce7',
-    dot: '#16a34a',
+    color: '#059669',
+    bg: '#ecfdf5',
+    border: '#a7f3d0',
+    iconBg: '#d1fae5',
+    dot: '#10b981',
     Icon: ShoppingBag
   },
   Packed: {
-    color: '#d97706', // Warm amber
+    color: '#d97706',
     bg: '#fffbeb',
     border: '#fde68a',
     iconBg: '#fef3c7',
@@ -73,11 +73,11 @@ const STATUS_THEME: Record<
     Icon: Package
   },
   'On the way': {
-    color: '#6d28d9', // Zepto royal violet
-    bg: '#f5f3ff',
-    border: '#ddd6fe',
-    iconBg: '#ede9fe',
-    dot: '#7c3aed',
+    color: '#4f46e5',
+    bg: '#eef2ff',
+    border: '#c7d2fe',
+    iconBg: '#e0e7ff',
+    dot: '#6366f1',
     Icon: Truck
   },
   Delivered: {
@@ -205,40 +205,38 @@ export const AdminOrderManagement: React.FC = () => {
   const pieStops = STATUSES.map((status) => {
     const start = pieOffset;
     pieOffset += totalOrders ? (counts[status] / totalOrders) * 100 : 0;
-    return `${STATUS_THEME[status].color} ${start}% ${pieOffset}%`;
+    return `${STATUS_THEME[status].dot} ${start}% ${pieOffset}%`;
   });
   const pieBackground = totalOrders ? `conic-gradient(${pieStops.join(', ')})` : '#f1f5f9';
   const statusOrders = activeStatus ? orders.filter((order) => order.status === activeStatus) : [];
 
   return (
-    <div className="w-full space-y-5 text-left font-sans text-slate-900">
-      {/* Header Bar - Quick-Commerce Live Ops Style */}
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-white px-5 sm:px-6 py-4 rounded-2xl border border-slate-200/70 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+    <div className="w-full space-y-5 text-left font-['Inter',system-ui,sans-serif] text-slate-900">
+      {/* Header Bar */}
+      <header className="flex flex-wrap items-center justify-between gap-4 bg-white px-5 py-4 rounded-xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-linear-to-br from-[#0c831f] to-[#0b5c38] flex items-center justify-center text-white shadow-sm shadow-emerald-900/20">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-xs">
             <ShoppingBag className="w-5 h-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">   
-            </div>
-            <h1 className="text-xl sm:text-2xl font-black font-['Outfit'] tracking-tight text-slate-900 mt-0.5">
-              Orders Overview
-            </h1>
-          </div>
+          <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-900">
+            Orders Overview
+          </h1>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-right">
-            <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Total Orders</p>
-            <p className="text-sm font-black font-['Outfit'] text-slate-900 leading-none mt-0.5">{totalOrders}</p>
+          <div className="px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 flex items-center gap-1.5">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              Total Orders:
+            </span>
+            <span className="text-xs font-bold text-slate-900">{totalOrders}</span>
           </div>
           <button
             onClick={() => void loadDashboard()}
             disabled={loading}
-            className="h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold flex items-center gap-2 transition-all shadow-sm disabled:opacity-60 cursor-pointer"
+            className="h-9 px-3.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 active:scale-[0.98] text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all disabled:opacity-60 cursor-pointer"
             aria-label="Refresh dashboard"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-slate-500 ${loading ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
         </div>
@@ -248,7 +246,7 @@ export const AdminOrderManagement: React.FC = () => {
       {error && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3.5 text-sm font-medium text-rose-800 shadow-sm"
+          className="flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
         >
           <span className="flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
@@ -256,7 +254,7 @@ export const AdminOrderManagement: React.FC = () => {
           </span>
           <button
             onClick={() => void loadDashboard()}
-            className="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer"
+            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer"
           >
             Retry
           </button>
@@ -264,7 +262,7 @@ export const AdminOrderManagement: React.FC = () => {
       )}
 
       {/* Status KPI Cards */}
-      <section aria-label="Orders by status" className="grid grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+      <section aria-label="Orders by status" className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {STATUSES.map((status) => {
           const theme = STATUS_THEME[status];
           const Icon = theme.Icon;
@@ -273,26 +271,26 @@ export const AdminOrderManagement: React.FC = () => {
               key={status}
               type="button"
               onClick={() => openStatus(status)}
-              className="group relative min-w-0 bg-white rounded-2xl border border-slate-200/80 p-5 text-left shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_10px_28px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 cursor-pointer"
+              className="group relative min-w-0 bg-white rounded-xl border border-slate-200/80 p-5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)] transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
                 <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center"
                   style={{ backgroundColor: theme.iconBg, color: theme.color }}
                 >
                   <Icon className="w-4 h-4" />
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-slate-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
               </div>
 
-              <div className="mt-3.5">
-                <span className="block text-3xl sm:text-4xl font-black font-['Outfit'] tracking-tight text-slate-900">
+              <div className="mt-4">
+                <span className="block text-3xl font-bold tracking-tight text-slate-900">
                   {loading ? '–' : counts[status]}
                 </span>
-                <div className="mt-1.5 flex items-center justify-between gap-2">
-                  <span className="text-xs sm:text-sm font-bold text-slate-600">{status}</span>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-slate-500">{status}</span>
                   <span
-                    className="text-[10px] font-extrabold px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
                     style={{ backgroundColor: theme.bg, color: theme.color }}
                   >
                     View
@@ -305,29 +303,29 @@ export const AdminOrderManagement: React.FC = () => {
       </section>
 
       {/* Analytics Row */}
-      <section className="grid lg:grid-cols-2 gap-4 sm:gap-5">
+      <section className="grid lg:grid-cols-2 gap-4">
         {/* Donut Distribution */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-base font-black font-['Outfit'] text-slate-900">Order distribution</h2>
+              <h2 className="text-sm font-semibold text-slate-900">Order distribution</h2>
               <p className="text-xs text-slate-500 mt-0.5">Live breakdown by fulfillment stage</p>
             </div>
-            <span className="text-[11px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">
               {totalOrders} total
             </span>
           </div>
 
           <div className="mt-5 flex flex-col sm:flex-row items-center gap-6">
             <div
-              className="relative w-36 h-36 shrink-0 rounded-full shadow-inner transition-all duration-500"
+              className="relative w-36 h-36 shrink-0 rounded-full transition-all duration-500"
               style={{ background: pieBackground }}
               aria-label="Order status pie chart"
               role="img"
             >
-              <div className="absolute inset-5 rounded-full bg-white shadow-sm flex flex-col items-center justify-center">
-                <span className="text-2xl font-black font-['Outfit'] text-slate-900">{totalOrders}</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">orders</span>
+              <div className="absolute inset-5 rounded-full bg-white flex flex-col items-center justify-center">
+                <span className="text-2xl font-bold text-slate-900 leading-none">{totalOrders}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-1">orders</span>
               </div>
             </div>
 
@@ -340,14 +338,14 @@ export const AdminOrderManagement: React.FC = () => {
                     key={status}
                     type="button"
                     onClick={() => openStatus(status)}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50/80 hover:bg-slate-100 border border-slate-100 transition-colors text-left cursor-pointer"
+                    className="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-50/70 hover:bg-slate-100/80 border border-slate-200/60 transition-colors text-left cursor-pointer"
                   >
-                    <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: theme.color }} />
+                    <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: theme.dot }} />
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-bold text-slate-700 truncate">{status}</span>
-                      <span className="block text-[10px] font-semibold text-slate-400">{pct}% share</span>
+                      <span className="block text-[11px] font-semibold text-slate-700 truncate">{status}</span>
+                      <span className="block text-[10px] font-medium text-slate-400">{pct}% share</span>
                     </div>
-                    <strong className="text-sm font-black font-['Outfit'] text-slate-900">{counts[status]}</strong>
+                    <strong className="text-sm font-bold text-slate-900">{counts[status]}</strong>
                   </button>
                 );
               })}
@@ -356,27 +354,27 @@ export const AdminOrderManagement: React.FC = () => {
         </div>
 
         {/* Bar Stage Comparison */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div>
-            <h2 className="text-base font-black font-['Outfit'] text-slate-900">Orders by stage</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Orders by stage</h2>
             <p className="text-xs text-slate-500 mt-0.5">Active volume across each fulfillment step</p>
           </div>
-          <div className="mt-5 h-44 grid grid-cols-4 gap-4 items-end border-b border-slate-100 pb-2 px-1">
+          <div className="mt-5 h-44 grid grid-cols-4 gap-4 items-end border-b border-slate-100 pb-2 px-2">
             {STATUSES.map((status) => {
               const theme = STATUS_THEME[status];
               return (
                 <div key={status} className="h-full flex flex-col items-center justify-end gap-2 group">
-                  <span className="text-xs font-black font-['Outfit'] text-slate-700 transition-transform group-hover:-translate-y-0.5">
+                  <span className="text-xs font-semibold text-slate-700 transition-transform group-hover:-translate-y-0.5">
                     {counts[status]}
                   </span>
                   <div
-                    className="w-full max-w-14 min-h-1.5 rounded-t-xl transition-all duration-500 group-hover:brightness-95"
+                    className="w-full max-w-12 min-h-1.5 rounded-t-md transition-all duration-500 group-hover:opacity-90"
                     style={{
                       height: `${Math.max(counts[status] > 0 ? 10 : 3, (counts[status] / maxCount) * 100)}%`,
-                      backgroundColor: theme.color
+                      backgroundColor: theme.dot
                     }}
                   />
-                  <span className="h-8 flex items-start text-center text-[10px] font-bold leading-tight text-slate-500">
+                  <span className="h-6 flex items-start text-center text-[10px] font-medium leading-tight text-slate-500">
                     {status}
                   </span>
                 </div>
@@ -387,31 +385,31 @@ export const AdminOrderManagement: React.FC = () => {
       </section>
 
       {/* Recent Orders Feed */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_2px_12px_rgba(15,23,42,0.03)] overflow-hidden">
-        <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+      <section className="bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-black font-['Outfit'] text-slate-900">Recent orders</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Recent orders</h2>
             <p className="text-xs text-slate-500 mt-0.5">Tap any order to inspect items and update status</p>
           </div>
           <button
             onClick={() => void loadDashboard()}
-            className="text-xs font-extrabold text-[#0c831f] bg-[#ecfdf3] hover:bg-[#dcfce7] px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+            className="text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           >
             Sync
           </button>
         </div>
 
         {loading ? (
-          <div className="p-10 text-center text-xs font-bold text-slate-400 flex flex-col items-center gap-2">
-            <RefreshCw className="w-5 h-5 animate-spin text-[#0c831f]" />
+          <div className="p-10 text-center text-xs font-medium text-slate-400 flex flex-col items-center gap-2">
+            <RefreshCw className="w-4 h-4 animate-spin text-emerald-500" />
             Loading live orders…
           </div>
         ) : orders.length === 0 ? (
           <div className="p-10 text-center">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+            <div className="w-11 h-11 mx-auto rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
               <ShoppingBag className="w-5 h-5" />
             </div>
-            <p className="text-sm font-bold text-slate-700">No orders yet</p>
+            <p className="text-sm font-semibold text-slate-700">No orders yet</p>
             <p className="text-xs text-slate-400 mt-1">New orders will appear here in real time.</p>
           </div>
         ) : (
@@ -422,19 +420,21 @@ export const AdminOrderManagement: React.FC = () => {
                 <button
                   key={order.id}
                   onClick={() => openOrder(order)}
-                  className="w-full px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#f8fafc] transition-colors group cursor-pointer"
+                  className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
-                      className="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center"
+                      className="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center"
                       style={{ backgroundColor: theme.iconBg, color: theme.color }}
                     >
                       <theme.Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-black font-mono text-slate-900 truncate">{order.order_id}</span>
-                        <span className="hidden sm:inline text-xs font-extrabold text-slate-700">· ₹{order.total}</span>
+                        <span className="text-xs sm:text-sm font-semibold font-mono text-slate-900 truncate">
+                          {order.order_id}
+                        </span>
+                        <span className="hidden sm:inline text-xs font-semibold text-slate-700">· ₹{order.total}</span>
                       </div>
                       <div className="mt-0.5 flex items-center gap-2 text-[11px] font-medium text-slate-500">
                         <span className="inline-flex items-center gap-1">
@@ -448,9 +448,9 @@ export const AdminOrderManagement: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="sm:hidden text-xs font-black text-slate-900">₹{order.total}</span>
+                    <span className="sm:hidden text-xs font-semibold text-slate-900">₹{order.total}</span>
                     <span
-                      className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-full border"
+                      className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full border"
                       style={{ color: theme.color, backgroundColor: theme.bg, borderColor: theme.border }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: theme.dot }} />
@@ -465,10 +465,10 @@ export const AdminOrderManagement: React.FC = () => {
         )}
       </section>
 
-      {/* Order Status Modal / Quick-Commerce Drawer */}
+      {/* Order Status Modal */}
       {activeStatus && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-4"
+          className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-4"
           onClick={() => setActiveStatus(null)}
         >
           <section
@@ -476,31 +476,31 @@ export const AdminOrderManagement: React.FC = () => {
             aria-modal="true"
             aria-labelledby="orders-modal-title"
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-3xl max-h-[90vh] overflow-hidden bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col border border-slate-200/80"
+            className="w-full max-w-3xl max-h-[90vh] overflow-hidden bg-white rounded-t-2xl sm:rounded-2xl shadow-xl flex flex-col border border-slate-200"
           >
             {/* Modal Header */}
-            <header className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-white">
+            <header className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-white">
               <div className="flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center"
                   style={{
                     backgroundColor: STATUS_THEME[activeStatus].iconBg,
                     color: STATUS_THEME[activeStatus].color
                   }}
                 >
-                  {React.createElement(STATUS_THEME[activeStatus].Icon, { className: 'w-5 h-5' })}
+                  {React.createElement(STATUS_THEME[activeStatus].Icon, { className: 'w-4 h-4' })}
                 </div>
                 <div>
-                  <p className="text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">Fulfillment Stage</p>
-                  <h2 id="orders-modal-title" className="text-lg font-black font-['Outfit'] text-slate-900">
+                  <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Fulfillment Stage</p>
+                  <h2 id="orders-modal-title" className="text-base font-semibold text-slate-900">
                     {activeStatus}{' '}
-                    <span className="text-sm font-bold text-slate-400 ml-1">({statusOrders.length})</span>
+                    <span className="text-xs font-medium text-slate-400 ml-1">({statusOrders.length})</span>
                   </h2>
                 </div>
               </div>
               <button
                 onClick={() => setActiveStatus(null)}
-                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
                 aria-label="Close orders"
               >
                 <X className="w-4 h-4" />
@@ -510,7 +510,7 @@ export const AdminOrderManagement: React.FC = () => {
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto grid md:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] bg-[#f8fafc]">
               {/* Left Order List */}
-              <div className="border-b md:border-b-0 md:border-r border-slate-200/70 bg-white overflow-y-auto max-h-60 md:max-h-none">
+              <div className="border-b md:border-b-0 md:border-r border-slate-200/80 bg-white overflow-y-auto max-h-60 md:max-h-none">
                 {statusOrders.length === 0 ? (
                   <p className="p-6 text-xs font-medium text-slate-400 text-center">No orders in this status.</p>
                 ) : (
@@ -522,19 +522,19 @@ export const AdminOrderManagement: React.FC = () => {
                         onClick={() => openOrder(order)}
                         className={`w-full px-5 py-3.5 border-b border-slate-100 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#ecfdf3] border-l-4 border-l-[#0c831f]'
-                            : 'hover:bg-slate-50 border-l-4 border-l-transparent'
+                            ? 'bg-emerald-50/70 border-l-2 border-l-emerald-600'
+                            : 'hover:bg-slate-50 border-l-2 border-l-transparent'
                         }`}
                       >
                         <div className="min-w-0">
-                          <span className="block text-xs font-black font-mono text-slate-900 truncate">
+                          <span className="block text-xs font-semibold font-mono text-slate-900 truncate">
                             {order.order_id}
                           </span>
-                          <span className="block mt-1 text-[10px] font-semibold text-slate-500">
+                          <span className="block mt-1 text-[10px] font-medium text-slate-500">
                             {formatDate(order.date)} · {order.placed_time}
                           </span>
                         </div>
-                        <span className="text-xs font-black font-['Outfit'] text-slate-900 bg-slate-100 px-2 py-1 rounded-lg shrink-0">
+                        <span className="text-xs font-semibold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
                           ₹{order.total}
                         </span>
                       </button>
@@ -544,23 +544,23 @@ export const AdminOrderManagement: React.FC = () => {
               </div>
 
               {/* Right Order Detail Panel */}
-              <div className="p-5 sm:p-6">
+              <div className="p-5">
                 {!selectedOrder ? (
                   <div className="h-full min-h-48 flex flex-col items-center justify-center text-center">
-                    <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/70 flex items-center justify-center text-slate-300 mb-3 shadow-sm">
+                    <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-300 mb-3">
                       <Package className="w-5 h-5" />
                     </div>
-                    <p className="text-xs font-bold text-slate-500">Select an order from the list</p>
+                    <p className="text-xs font-semibold text-slate-600">Select an order from the list</p>
                     <p className="text-[11px] text-slate-400 mt-0.5">View items, bill summary, and advance status</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
                     {/* Order Summary Card */}
-                    <div className="bg-white rounded-2xl border border-slate-200/70 p-4 shadow-sm">
+                    <div className="bg-white rounded-xl border border-slate-200/80 p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider">Order ID</p>
-                          <h3 className="text-base font-black font-mono text-slate-900 mt-0.5">
+                          <p className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider">Order ID</p>
+                          <h3 className="text-sm font-semibold font-mono text-slate-900 mt-0.5">
                             {selectedOrder.order_id}
                           </h3>
                           <p className="text-[11px] font-medium text-slate-500 mt-1">
@@ -568,7 +568,7 @@ export const AdminOrderManagement: React.FC = () => {
                           </p>
                         </div>
                         <span
-                          className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full border"
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border"
                           style={{
                             color: STATUS_THEME[selectedOrder.status].color,
                             backgroundColor: STATUS_THEME[selectedOrder.status].bg,
@@ -580,7 +580,7 @@ export const AdminOrderManagement: React.FC = () => {
                       </div>
 
                       {selectedOrder.payment_method && (
-                        <div className="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 text-[11px] font-bold text-slate-600">
+                        <div className="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 text-[11px] font-medium text-slate-600">
                           <CreditCard className="w-3.5 h-3.5 text-slate-400" />
                           <span>Payment: {selectedOrder.payment_method}</span>
                         </div>
@@ -588,31 +588,31 @@ export const AdminOrderManagement: React.FC = () => {
                     </div>
 
                     {/* Items Bill Card */}
-                    <div className="bg-white rounded-2xl border border-slate-200/70 p-4 shadow-sm space-y-2.5">
-                      <p className="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider">Bill Details</p>
+                    <div className="bg-white rounded-xl border border-slate-200/80 p-4 space-y-2.5">
+                      <p className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider">Bill Details</p>
                       <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                         {(selectedOrder.items || []).map((item, index) => (
                           <div key={`${item.id}-${index}`} className="flex justify-between gap-3 text-xs">
                             <span className="text-slate-700 font-medium">
                               {item.name}{' '}
-                              <span className="text-slate-400 font-bold">× {item.quantity}</span>
+                              <span className="text-slate-400 font-semibold">× {item.quantity}</span>
                             </span>
-                            <span className="font-bold text-slate-900 shrink-0">₹{item.price * item.quantity}</span>
+                            <span className="font-semibold text-slate-900 shrink-0">₹{item.price * item.quantity}</span>
                           </div>
                         ))}
                       </div>
-                      <div className="pt-2.5 border-t border-dashed border-slate-200 flex justify-between text-sm font-black font-['Outfit'] text-slate-900">
+                      <div className="pt-2.5 border-t border-dashed border-slate-200 flex justify-between text-sm font-semibold text-slate-900">
                         <span>Grand Total</span>
                         <span>₹{selectedOrder.total}</span>
                       </div>
                     </div>
 
                     {/* Status Update Controls */}
-                    <div className="bg-white rounded-2xl border border-slate-200/70 p-4 shadow-sm space-y-3">
+                    <div className="bg-white rounded-xl border border-slate-200/80 p-4 space-y-3">
                       <div>
                         <label
                           htmlFor="next-order-status"
-                          className="block text-xs font-extrabold text-slate-800 mb-1.5"
+                          className="block text-xs font-semibold text-slate-800 mb-1.5"
                         >
                           Advance fulfillment status
                         </label>
@@ -620,7 +620,7 @@ export const AdminOrderManagement: React.FC = () => {
                           id="next-order-status"
                           value={nextStatus}
                           onChange={(event) => setNextStatus(event.target.value as NextStatus | '')}
-                          className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0c831f]/20 focus:border-[#0c831f] transition-all"
+                          className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
                         >
                           <option value="">Choose next status</option>
                           {(['Packed', 'On the way', 'Delivered'] as const).map((status) => (
@@ -637,14 +637,14 @@ export const AdminOrderManagement: React.FC = () => {
                       {saveError && (
                         <p
                           role="alert"
-                          className="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3"
+                          className="text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5"
                         >
                           {saveError}
                         </p>
                       )}
 
                       {!NEXT_STATUS[selectedOrder.status] && (
-                        <p className="text-xs font-bold text-[#0c831f] bg-[#ecfdf3] border border-[#bbf7d0] rounded-xl p-3 flex items-center gap-2">
+                        <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 flex items-center gap-2">
                           <Check className="w-4 h-4" />
                           This order has been delivered and completed.
                         </p>
@@ -653,9 +653,9 @@ export const AdminOrderManagement: React.FC = () => {
                       <button
                         disabled={!nextStatus || saving}
                         onClick={() => void handleSaveStatus()}
-                        className="w-full h-11 rounded-xl bg-[#0c831f] hover:bg-[#0b5c38] active:scale-[0.99] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm shadow-emerald-900/15 transition-all disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                        className="w-full h-10 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                       >
-                        {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                        {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                         {saving ? 'Updating status…' : `Save status${nextStatus ? ` → ${nextStatus}` : ''}`}
                       </button>
                     </div>
