@@ -1,6 +1,6 @@
-fastapi==0.111.0
-uvicorn==0.30.1
-sqlalchemy==2.0.30
+fastapi
+uvicorn
+sqlalchemy
 pydantic
-pydantic[email]==2.7.3
-bcrypt>=4.1,<5
+pydantic[email]
+bcrypt
