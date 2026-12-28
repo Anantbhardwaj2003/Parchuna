@@ -119,8 +119,17 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
+
+    if (
+      !isLoginMode &&
+      !/^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$/.test(formData.address_line)
+    ) {
+      setError('Use only letters, numbers, and single spaces in the delivery address.');
+      return;
+    }
+
+    setLoading(true);
     
     const endpoint = isLoginMode ? '/login' : '/register';
     const payload = isLoginMode 
@@ -236,12 +245,45 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
               <form onSubmit={handleAuth} className="space-y-3.5">
                 {!isLoginMode && (
                   <div className="flex gap-3">
-                    <input required id="firstName" placeholder="First Name" className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.first_name} onChange={e => setFormData({...formData, first_name: e.target.value})} />
-                    <input required id="lastName" placeholder="Last Name" className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.last_name} onChange={e => setFormData({...formData, last_name: e.target.value})} />
+                    <input
+                      required
+                      id="firstName"
+                      autoComplete="given-name"
+                      pattern="[A-Za-z]+( [A-Za-z]+)*"
+                      title="Use letters with single spaces between words."
+                      placeholder="First Name"
+                      className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium"
+                      value={formData.first_name}
+                      onChange={event => {
+                        const firstName = event.target.value;
+                        if (/^[A-Za-z]*(?: [A-Za-z]*)*$/.test(firstName)) {
+                          setFormData({ ...formData, first_name: firstName });
+                        }
+                      }}
+                    />
+                    <input
+                      required
+                      id="lastName"
+                      autoComplete="family-name"
+                      pattern="[A-Za-z]+( [A-Za-z]+)*"
+                      title="Use letters with single spaces between words."
+                      placeholder="Last Name"
+                      className="block px-4 py-3.5 w-1/2 text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium"
+                      value={formData.last_name}
+                      onChange={event => {
+                        const lastName = event.target.value;
+                        if (/^[A-Za-z]*(?: [A-Za-z]*)*$/.test(lastName)) {
+                          setFormData({ ...formData, last_name: lastName });
+                        }
+                      }}
+                    />
                   </div>
                 )}
                 
-                <input required id="email" type="email" placeholder="Email Address" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+                <input required id="email" type="email" autoComplete="email" placeholder="Email Address" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.email} onChange={event => {
+                  const email = event.target.value;
+                  if (!/\s/.test(email)) setFormData({ ...formData, email });
+                }} />
 
                 {!isLoginMode && (
                   <input
@@ -290,7 +332,21 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
                 
                 {!isLoginMode && (
                   <div className="pt-2 space-y-3.5">
-                    <textarea required id="address" placeholder="Delivery Address (e.g. Tower C, Flat 402)" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all resize-none h-22 font-semibold placeholder:text-slate-400 placeholder:font-medium" value={formData.address_line} onChange={e => setFormData({...formData, address_line: e.target.value})} />
+                    <textarea
+                      required
+                      id="address"
+                      autoComplete="street-address"
+                      title="Use only letters, numbers, and single spaces between words."
+                      placeholder="Delivery Address (e.g. Tower C Flat 402)"
+                      className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all resize-none h-22 font-semibold placeholder:text-slate-400 placeholder:font-medium"
+                      value={formData.address_line}
+                      onChange={event => {
+                        const address = event.target.value;
+                        if (/^[A-Za-z0-9]*(?: [A-Za-z0-9]*)*$/.test(address)) {
+                          setFormData({ ...formData, address_line: address });
+                        }
+                      }}
+                    />
                     
                     <div>
                       <p className="text-[11px] font-bold text-slate-500 mb-2 uppercase tracking-wider">Save As</p>

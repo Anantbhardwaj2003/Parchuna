@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Zap, Sprout, Milk } from 'lucide-react';
+import { Zap, Sprout, Milk, Sparkles } from 'lucide-react';
+import MakarSankrantiImage from '../../assets/MakarSankranti.png'; // Import your Makar Sankranti image
 
 export const MobileViewBanner: React.FC = () => {
   // Promotional Banner Index
@@ -8,6 +9,17 @@ export const MobileViewBanner: React.FC = () => {
   const banners = [
     {
       id: 1,
+      badge: '10 MIN DELIVERY',
+      icon: 'sparkles' as const,
+      title: 'Happy Makar Sankranti',
+      subtitle: 'Til-gud, gajak, chikki & khichdi kits in 10 mins',
+      tag: 'Sankranti Deals',
+      overlayGradient: 'from-[#1e3a8a] via-[#1e3a8a]/85 to-[#f59e0b]/20',
+      accentBadge: 'bg-amber-400 text-slate-900',
+      image: MakarSankrantiImage // Replace with your Makar Sankranti image URL
+    },
+    {
+      id: 2,
       badge: '10 MIN DELIVERY',
       icon: 'zap' as const,
       title: 'Greater Faridabad Hub',
@@ -18,7 +30,7 @@ export const MobileViewBanner: React.FC = () => {
       image: 'https://baifagro.com/cdn/shop/collections/1000176475.jpg?v=1756982197'
     },
     {
-      id: 2,
+      id: 3,
       badge: 'FARM TO FORK',
       icon: 'sprout' as const,
       title: 'Fresh Morning Harvest',
@@ -29,7 +41,7 @@ export const MobileViewBanner: React.FC = () => {
       image: 'https://images.stockcake.com/public/c/8/4/c84d2d02-87e1-4583-bc11-c8d8b262a4ae/fresh-morning-harvest-stockcake.jpg'
     },
     {
-      id: 3,
+      id: 4,
       badge: 'DAILY ESSENTIALS',
       icon: 'milk' as const,
       title: 'Dairy & Morning Bakery',
@@ -50,7 +62,7 @@ export const MobileViewBanner: React.FC = () => {
   }, [banners.length]);
 
   return (
-    <div className="relative w-full h-[156px] rounded-[24px] overflow-hidden shadow-sm group font-['Inter',system-ui,sans-serif]">
+    <div className="relative w-full h-39 rounded-3xl overflow-hidden shadow-sm group font-['Inter',system-ui,sans-serif]">
       {banners.map((banner, idx) => (
         <div
           key={banner.id}
@@ -69,7 +81,7 @@ export const MobileViewBanner: React.FC = () => {
 
           {/* Left-to-Right Color Gradient Overlay for Text Readability */}
           <div
-            className={`absolute inset-0 bg-gradient-to-r ${banner.overlayGradient}`}
+            className={`absolute inset-0 bg-linear-to-r ${banner.overlayGradient}`}
           />
 
           {/* Text Content */}
@@ -78,6 +90,7 @@ export const MobileViewBanner: React.FC = () => {
               <span
                 className={`inline-flex items-center gap-1 text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs ${banner.accentBadge}`}
               >
+                {banner.icon === 'sparkles' && <Sparkles className="w-2.5 h-2.5 fill-current" />}
                 {banner.icon === 'zap' && <Zap className="w-2.5 h-2.5 fill-current" />}
                 {banner.icon === 'sprout' && <Sprout className="w-2.5 h-2.5" />}
                 {banner.icon === 'milk' && <Milk className="w-2.5 h-2.5" />}

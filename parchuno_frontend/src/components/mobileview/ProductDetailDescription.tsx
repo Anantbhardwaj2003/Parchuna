@@ -65,10 +65,10 @@ export const ProductDetailDescription: React.FC<ProductDetailDescriptionProps> =
           {/* Title and Meta */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black text-[#0b5c38] bg-emerald-50 px-2 py-1 rounded-[6px] uppercase tracking-widest">
+              <span className="text-[10px] font-black text-[#0b5c38] bg-emerald-50 px-2 py-1 rounded-md uppercase tracking-widest">
                 {activeMobileProduct.category}
               </span>
-              <div className="flex items-center gap-1 bg-slate-50 px-2 py-0.5 rounded-[8px] border border-slate-100 text-slate-600 text-[11px] font-bold">
+              <div className="flex items-center gap-1 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-100 text-slate-600 text-[11px] font-bold">
                 <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                 <span>{activeMobileProduct.rating || '4.8'}</span>
                 <span className="text-slate-400 font-medium">({activeMobileProduct.reviewsCount || 120})</span>
@@ -98,7 +98,7 @@ export const ProductDetailDescription: React.FC<ProductDetailDescriptionProps> =
             </div>
             
             {activeMobileProduct.originalPrice && activeMobileProduct.originalPrice > activeMobileProduct.price && (
-              <div className="bg-gradient-to-tr from-rose-500 to-pink-500 text-white px-3 py-1.5 rounded-[12px] shadow-sm transform -rotate-2">
+              <div className="bg-linear-to-tr from-rose-500 to-pink-500 text-white px-3 py-1.5 rounded-xl shadow-sm transform -rotate-2">
                 <span className="text-[14px] font-black block leading-none">
                   {Math.round(((activeMobileProduct.originalPrice - activeMobileProduct.price) / activeMobileProduct.originalPrice) * 100)}% OFF
                 </span>
@@ -159,17 +159,17 @@ export const ProductDetailDescription: React.FC<ProductDetailDescriptionProps> =
 
       {/* Sticky Bottom Action Bar */}
       <div className="absolute bottom-0 left-0 right-0 p-3 bg-white border-t border-slate-100 shadow-[0_-8px_20px_rgba(0,0,0,0.04)] flex items-center gap-3 z-20">
-        <div className="flex items-center bg-slate-50 rounded-[16px] px-1 py-1 border border-slate-200">
+        <div className="flex items-center bg-slate-50 rounded-2xl px-1 py-1 border border-slate-200">
           <button
             onClick={() => setDetailQuantity(Math.max(1, detailQuantity - 1))}
-            className="w-10 h-10 flex items-center justify-center font-black text-slate-700 bg-white rounded-[12px] shadow-sm border border-slate-100 active:scale-95 transition-transform"
+            className="w-10 h-10 flex items-center justify-center font-black text-slate-700 bg-white rounded-xl shadow-sm border border-slate-100 active:scale-95 transition-transform"
           >
             -
           </button>
           <span className="w-10 text-center text-[15px] font-black font-mono text-slate-800">{detailQuantity}</span>
           <button
             onClick={() => setDetailQuantity(detailQuantity + 1)}
-            className="w-10 h-10 flex items-center justify-center font-black text-[#0b5c38] bg-white rounded-[12px] shadow-sm border border-slate-100 active:scale-95 transition-transform"
+            className="w-10 h-10 flex items-center justify-center font-black text-[#0b5c38] bg-white rounded-xl shadow-sm border border-slate-100 active:scale-95 transition-transform"
           >
             +
           </button>
@@ -180,7 +180,7 @@ export const ProductDetailDescription: React.FC<ProductDetailDescriptionProps> =
             onAddToCart(activeMobileProduct, detailQuantity);
             setCurrentScreen('cart');
           }}
-          className="flex-1 h-[48px] rounded-[16px] bg-[#0b5c38] hover:bg-[#094d2f] text-white font-black text-[15px] shadow-[0_4px_12px_rgba(11,92,56,0.2)] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
+          className="flex-1 h-12 rounded-2xl bg-[#0b5c38] hover:bg-[#094d2f] text-white font-black text-[15px] shadow-[0_4px_12px_rgba(11,92,56,0.2)] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
         >
           <span>Add to Cart</span>
           <div className="w-1 h-1 bg-white/40 rounded-full" />

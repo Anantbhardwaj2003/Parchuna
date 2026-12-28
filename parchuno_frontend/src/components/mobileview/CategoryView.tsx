@@ -64,7 +64,7 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
       {/* TWO PANE BODY: Left Vertical Rail + Right Product Catalog */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Rail (Vertical Navigation) */}
-        <div className="w-[85px] bg-[#F8F9FA] border-r border-slate-200/60 overflow-y-auto py-1 shrink-0 scrollbar-none select-none">
+        <div className="w-21.25 bg-[#F8F9FA] border-r border-slate-200/60 overflow-y-auto py-1 shrink-0 scrollbar-none select-none">
           {CATEGORIES.map((cat) => {
             const isActive = selectedMobileCategory === cat.id;
             return (
@@ -84,7 +84,7 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
                 )}
 
                 <div
-                  className={`w-12 h-12 rounded-full p-[2px] mb-1.5 flex items-center justify-center overflow-hidden transition-all ${
+                  className={`w-12 h-12 rounded-full p-0.5 mb-1.5 flex items-center justify-center overflow-hidden transition-all ${
                     isActive ? 'border-[1.5px] border-[#0b5c38] shadow-sm scale-105' : 'border border-transparent'
                   }`}
                 >
