@@ -4,6 +4,8 @@ import {
   MapPin, 
   ChevronRight,
   AlertCircle,
+  Eye,
+  EyeOff,
   Home,
   Building2,
   Package
@@ -57,6 +59,7 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
   const [user, setUser] = useState<UserProfile | null>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [isLoginMode, setIsLoginMode] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [orders, setOrders] = useState<UserOrder[]>([]);
@@ -264,7 +267,26 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({
                   />
                 )}
                 
-                <input required id="password" type="password" placeholder="Password" className="block px-4 py-3.5 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium tracking-wide" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
+                <div className="relative">
+                  <input
+                    required
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Password"
+                    className="block px-4 py-3.5 pr-12 w-full text-[14px] text-slate-900 bg-slate-50 rounded-2xl border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#0b5c38]/20 focus:border-[#0b5c38]/40 transition-all font-semibold placeholder:text-slate-400 placeholder:font-medium tracking-wide"
+                    value={formData.password}
+                    onChange={e => setFormData({ ...formData, password: e.target.value })}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(current => !current)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    className="absolute inset-y-0 right-3 flex items-center text-slate-500 hover:text-slate-700"
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
                 
                 {!isLoginMode && (
                   <div className="pt-2 space-y-3.5">
