@@ -1,4 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+#root,
+#root * {
+  font-family: "Inter", system-ui, sans-serif !important;
+}
 
 /* Hide scrollbars globally across Chrome, Safari, Edge, Firefox, and Opera while retaining scrolling */
 * {
