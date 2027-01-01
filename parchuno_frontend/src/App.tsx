@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react';
 import { SavedLocations } from './components/mobileview/SavedLocations';
 import { MobileAppView } from './components/MobileAppView';
 import { AdminLogin } from './components/admin/AdminLogin';
+import { RiderLogin } from './components/rider/RiderLogin';
 import { PRODUCTS } from './data/mockData';
 import type { Product, CartItem, Address } from './types/grocery';
 import { API_BASE_URL } from './config/api';
 
-export default function App() {
+const StoreApp = () => {
   // Cart State
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [currentUserId, setCurrentUserId] = useState<number | null>(null);
@@ -230,4 +231,12 @@ export default function App() {
       />
     </div>
   );
+};
+
+export default function App() {
+  if (window.location.pathname.replace(/\/+$/, '') === '/rider') {
+    return <RiderLogin />;
+  }
+
+  return <StoreApp />;
 }
