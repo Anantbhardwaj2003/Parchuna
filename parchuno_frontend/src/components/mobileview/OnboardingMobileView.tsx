@@ -11,12 +11,12 @@ export const OnboardingMobileView: React.FC<OnboardingMobileViewProps> = ({ onSt
       {/* Direct Internet Background Image with Professional Gradients */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://img.freepik.com/premium-photo/vegetables-images-hd-picture-free-download_703129-689.jpg?w=996"
+          src="https://png.pngtree.com/png-clipart/20231124/original/pngtree-shopping-basket-full-of-variety-grocery-products-png-image_13700657.png"
           alt="Fresh Farm Produce Market"
           className="w-full h-full object-cover brightness-95 saturate-150"
         />
         {/* Professional gradient overlays for supreme text readability and premium look */}
-        <div className="absolute inset-0 bg-linear-to-b from-white/75 via-white/20 to-white/75" />
+        <div className="absolute inset-0 bg-linear-to-b from-white/40 via-white/5 to-white/40" />
         <div className="absolute inset-0 bg-emerald-950/5 mix-blend-multiply" />
       </div>
 

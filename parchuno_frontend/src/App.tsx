@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { SavedLocations } from './components/mobileview/SavedLocations';
 import { MobileAppView } from './components/MobileAppView';
 import { AdminLogin } from './components/admin/AdminLogin';
-import { RiderLogin } from './components/rider/RiderLogin';
+// import { RiderLogin } from './components/rider/RiderLogin';
 import { PRODUCTS } from './data/mockData';
 import type { Product, CartItem, Address } from './types/grocery';
 import { API_BASE_URL } from './config/api';
@@ -234,9 +234,9 @@ const StoreApp = () => {
 };
 
 export default function App() {
-  if (window.location.pathname.replace(/\/+$/, '') === '/rider') {
-    return <RiderLogin />;
-  }
+  // if (window.location.pathname.replace(/\/+$/, '') === '/rider') {
+  //   return <RiderLogin />;
+  // }
 
   return <StoreApp />;
 }
