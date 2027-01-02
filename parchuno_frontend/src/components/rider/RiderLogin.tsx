@@ -85,9 +85,9 @@ export const RiderLogin = () => {
       {/* Main Split Content */}
       <div className="flex-1 grid lg:grid-cols-2">
         {/* Left Promotional Panel (Desktop) */}
-        <section className="hidden lg:flex relative overflow-hidden bg-gradient-to-br from-emerald-700 via-emerald-700 to-emerald-800 text-white p-10 xl:p-14 flex-col justify-between">
+        <section className="hidden lg:flex relative overflow-hidden bg-linear-to-br from-emerald-700 via-emerald-700 to-emerald-800 text-white p-10 xl:p-14 flex-col justify-between">
           {/* Decorative circular glow behind rider */}
-          <div className="pointer-events-none absolute -right-24 bottom-0 w-[520px] h-[520px] rounded-full bg-emerald-50/95" />
+          <div className="pointer-events-none absolute -right-24 bottom-0 w-130 h-130 rounded-full bg-emerald-50/95" />
 
           <div className="relative z-10 max-w-md">
             <h2 className="text-4xl xl:text-5xl font-bold tracking-tight leading-tight">
@@ -123,7 +123,7 @@ export const RiderLogin = () => {
             onError={(e) => {
               e.currentTarget.style.display = 'none';
             }}
-            className="pointer-events-none select-none absolute bottom-0 right-4 xl:right-10 h-[78%] max-h-[600px] w-auto object-contain z-10"
+            className="pointer-events-none select-none absolute bottom-0 right-4 xl:right-10 h-[78%] max-h-150 w-auto object-contain z-10"
           />
 
         </section>
