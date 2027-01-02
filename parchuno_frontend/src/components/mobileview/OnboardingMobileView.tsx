@@ -16,7 +16,7 @@ export const OnboardingMobileView: React.FC<OnboardingMobileViewProps> = ({ onSt
           className="w-full h-full object-cover brightness-95 saturate-150"
         />
         {/* Professional gradient overlays for supreme text readability and premium look */}
-        <div className="absolute inset-0 bg-linear-to-b from-white/40 via-white/5 to-white/40" />
+        <div className="absolute inset-0 bg-linear-to-b from-white/50 via-white/5 to-white/50" />
         <div className="absolute inset-0 bg-emerald-950/5 mix-blend-multiply" />
       </div>
 
